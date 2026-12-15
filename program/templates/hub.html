@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redstart Ammo Constructor</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            color: #2c3e50;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ---------- Шапка ---------- */
+        header {
+            background: #1e293b;
+            color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .site-title {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            color: #fff;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .site-title span {
+            color: #f97316; /* акцент на "Ammo" */
+        }
+
+        /* ---------- Вкладки ---------- */
+        nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tab {
+            display: inline-block;
+            padding: 10px 18px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .tab:hover {
+            background: #334155;
+            color: #fff;
+        }
+
+        .tab.active {
+            background: #f97316;
+            color: #fff;
+        }
+
+        /* ---------- Основной контент ---------- */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .hero {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px 32px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            color: #1e293b;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #64748b;
+            line-height: 1.6;
+            max-width: 640px;
+            margin: 0 auto 24px;
+        }
+
+        .hero .cta {
+            display: inline-block;
+            padding: 12px 28px;
+            background: #f97316;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .hero .cta:hover {
+            background: #ea580c;
+        }
+
+        /* ---------- Адаптив ---------- */
+        @media (max-width: 720px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .site-title {
+                font-size: 16px;
+                white-space: normal;
+            }
+            nav {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .tab {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="/hub" class="site-title">
+                Redstart <span>Ammo</span> Constructor — онлайн-конструктор ружейных патронов
+            </a>
+
+            <nav>
+                <a href="/profile"     class="tab">Профиль</a>
+                <a href="/constructor" class="tab">Конструктор</a>
+                <a href="/search"      class="tab">Поиск</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1>Добро пожаловать в Redstart Ammo Constructor</h1>
+            <p>
+                Онлайн-конструктор ружейных патронов: подбирайте гильзу, порох,
+                капсюль и дробь под свои задачи. Сохраняйте рецепты и делитесь
+                ими с сообществом.
+            </p>
+            <a href="/constructor" class="cta">Открыть конструктор</a>
+        </div>
+    </main>
+</body>
+</html>
