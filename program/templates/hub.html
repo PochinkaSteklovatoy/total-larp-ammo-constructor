@@ -127,6 +127,27 @@
             background: #ea580c;
         }
 
+        /* ---------- Подвал ---------- */
+        footer {
+            background: #1e293b;
+            color: #94a3b8;
+            margin-top: auto;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 24px;
+            font-size: 13px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .footer-inner strong {
+            color: #f97316;
+            font-weight: 700;
+        }
+
         /* ---------- Адаптив ---------- */
         @media (max-width: 720px) {
             .header-inner {
@@ -145,6 +166,10 @@
                 padding: 8px 12px;
                 font-size: 14px;
             }
+            .footer-inner {
+                font-size: 12px;
+                padding: 20px 16px;
+            }
         }
     </style>
 </head>
@@ -152,13 +177,13 @@
     <header>
         <div class="header-inner">
             <a href="/hub" class="site-title">
-                Redstart <span>Ammo</span> Constructor — онлайн-конструктор ружейных патронов
+                Redstart <span>Ammo</span> Constructor — интерактивный онлайн-конструктор ружейных патронов
             </a>
 
             <nav>
                 <a href="/profile"     class="tab">Профиль</a>
-                <a href="/constructor" class="tab">Конструктор</a>
-                <a href="/search"      class="tab">Поиск</a>
+                <a href="/builds"      class="tab">Сборки</a>
+                <a href="/thread"     class="tab">Треды</a>
             </nav>
         </div>
     </header>
@@ -167,12 +192,21 @@
         <div class="hero">
             <h1>Добро пожаловать в Redstart Ammo Constructor</h1>
             <p>
-                Онлайн-конструктор ружейных патронов: подбирайте гильзу, порох,
-                капсюль и дробь под свои задачи. Сохраняйте рецепты и делитесь
-                ими с сообществом.
+                Соберите патрон с нуля из основных частей.
+                Подбирайте всё под себя: гильза, порох, снаряд, пыжи, контейнеры и капсюли
             </p>
             <a href="/constructor" class="cta">Открыть конструктор</a>
         </div>
     </main>
+
+    <footer>
+        <div class="footer-inner">
+            <strong>ВАЖНО!</strong> В реальности самостоятельное снаряжение боеприпасов
+            к огнестрельному оружию в РФ законно только при наличии соответствующих
+            разрешений (см. ФЗ-150 «Об оружии»). Этот сайт предоставляет только
+            общедоступную информацию для всех интересующихся и не отвечает за действия
+            пользователей в реальной жизни. Берегите себя и соблюдайте закон.
+        </div>
+    </footer>
 </body>
 </html>

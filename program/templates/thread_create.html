@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новый тред — Redstart Ammo Constructor</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            color: #2c3e50;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ---------- Шапка ---------- */
+        header {
+            background: #1e293b;
+            color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .site-title {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            color: #fff;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .site-title span { color: #f97316; }
+
+        nav { display: flex; gap: 8px; }
+
+        .tab {
+            display: inline-block;
+            padding: 10px 18px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .tab:hover { background: #334155; color: #fff; }
+
+        /* ---------- Контент ---------- */
+        main {
+            flex: 1;
+            max-width: 780px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 15px;
+            color: #64748b;
+            text-decoration: none;
+        }
+
+        .back-link:hover { color: #f97316; }
+
+        .form-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 32px;
+        }
+
+        .form-card h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 24px;
+        }
+
+        .field {
+            margin-bottom: 22px;
+        }
+
+        .field label {
+            display: block;
+            color: #34495e;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .field label .hint {
+            font-weight: 400;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 15px;
+            font-family: inherit;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #fff;
+            color: #2c3e50;
+        }
+
+        .field textarea {
+            resize: vertical;
+            min-height: 160px;
+            line-height: 1.6;
+        }
+
+        .field input:focus,
+        .field textarea:focus {
+            border-color: #f97316;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 14px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .author-info strong {
+            color: #1e293b;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 26px;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:active { transform: scale(0.98); }
+
+        .btn-primary {
+            background: #f97316;
+            color: #fff;
+            flex: 1;
+        }
+
+        .btn-primary:hover { background: #ea580c; }
+
+        .btn-secondary {
+            background: #fff;
+            color: #64748b;
+            border: 2px solid #cbd5e1;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-secondary:hover {
+            border-color: #94a3b8;
+            color: #475569;
+        }
+
+        .error {
+            background: #fef2f2;
+            border-left: 4px solid #dc2626;
+            color: #991b1b;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 720px) {
+            .header-inner { flex-direction: column; align-items: flex-start; }
+            .site-title { font-size: 16px; white-space: normal; }
+            nav { width: 100%; justify-content: space-between; }
+            .tab { padding: 8px 12px; font-size: 14px; }
+            .form-card { padding: 24px 20px; }
+            .buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="/hub" class="site-title">
+                Redstart <span>Ammo</span> Constructor — интерактивный онлайн-конструктор ружейных патронов
+            </a>
+            <nav>
+                <a href="/thread"      class="tab">Треды</a>
+                <a href="/constructor" class="tab">Конструктор</a>
+                <a href="/search"      class="tab">Поиск</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <a href="/thread" class="back-link">← К списку тредов</a>
+
+        <div class="form-card">
+            <h1>Новый тред</h1>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" action="/thread/create">
+                <div class="field">
+                    <label>Автор</label>
+                    <div class="author-info">
+                        👤 <strong>TEST_USER</strong> (ID: 1000) — авторизация отключена
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="thrd_text">
+                        Текст треда
+                        <span class="hint">— обязательное поле</span>
+                    </label>
+                    <textarea
+                        id="thrd_text"
+                        name="thrd_text"
+                        required
+                        minlength="1"
+                        maxlength="5000"
+                        placeholder="О чём хотите рассказать? Поделитесь опытом снаряжения, вопросом или наблюдением..."
+                    >{{ form_text or '' }}</textarea>
+                </div>
+
+                <div class="field">
+                    <label for="thrd_build_id">
+                        Прикрепить сборку
+                        <span class="hint">— необязательно</span>
+                    </label>
+                    <input
+                        type="number"
+                        id="thrd_build_id"
+                        name="thrd_build_id"
+                        min="1"
+                        placeholder="ID сборки из конструктора (например, 42)"
+                        value="{{ form_build_id or '' }}"
+                    >
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" class="btn-primary">Опубликовать тред</button>
+                    <a href="/thread" class="btn-secondary">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>
