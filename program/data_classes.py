@@ -2,6 +2,11 @@ from pydantic import BaseModel, Field
 from datetime import datetime
 
 
+class Users(BaseModel):
+    user_id : int
+    user_nickname : str
+    user_status : str | None = None
+
 class ThreadRead(BaseModel):
     thrd_id : int
     thrd_author_id : int
@@ -92,25 +97,30 @@ class Powder(BaseModel):
     powd_density : float
     powd_cost : float | None = None
 
-class AmmoBuild(BaseModel):
+class AmmoBuildRead(BaseModel):
     build_id : int
     build_name : str
     build_author_id : int
     build_author_nickname : str
     build_caliber : str
-    build_cartridge_case_id : int
-    build_case_model : str
-    build_projectile_id : int
-    build_proj_model : str
-    build_powder_id : int
-    build_powd_model : str
-    build_primer_id : int
-    build_prim_model : str
-    build_wad_or_wadcup_id : int
-    build_wad_or_wadcup_model : str
+    build_cartridge_case_id : int | None = None
+    build_case_model : str | None = None
+    build_case_type : str | None = None
+    build_projectile_id : int | None = None
+    build_proj_model : str | None = None
+    build_proj_type : str | None = None
+    build_powder_id : int | None = None
+    build_powd_model : str | None = None
+    build_primer_id : int | None = None
+    build_prim_model : str | None = None
+    build_prim_type : str | None = None
+    build_wad_or_wadcup_id : int | None = None
+    build_wad_or_wadcup_model : str | None = None
+    build_wad_or_wadcup_type : str | None = None
     build_cup_id : int | None = None
     build_cup_model : str | None = None
-    build_powder_height : float
-    build_weight : float
-    build_cost : float
+    build_cup_type : str | None = None
+    build_powder_height : float | None = None
+    build_weight : float | None = None
+    build_cost : float | None = None
 

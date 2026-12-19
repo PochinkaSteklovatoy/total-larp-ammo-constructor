@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сборки — Redstart Ammo Constructor</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            color: #2c3e50;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #1e293b;
+            color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .header-inner {
+            max-width: 1200px; margin: 0 auto; padding: 18px 24px;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 16px;
+        }
+        .site-title {
+            font-size: 20px; font-weight: 700; letter-spacing: 0.3px;
+            color: #fff; text-decoration: none; white-space: nowrap;
+        }
+        .site-title span { color: #f97316; }
+        nav { display: flex; gap: 8px; }
+        .tab {
+            display: inline-block; padding: 10px 18px; font-size: 15px;
+            font-weight: 600; color: #cbd5e1; text-decoration: none;
+            border-radius: 8px; transition: background 0.2s, color 0.2s;
+        }
+        .tab:hover { background: #334155; color: #fff; }
+
+        main {
+            flex: 1; max-width: 1000px; width: 100%;
+            margin: 0 auto; padding: 40px 24px;
+        }
+        .back-link {
+            display: inline-block; margin-bottom: 20px;
+            font-size: 15px; color: #64748b; text-decoration: none;
+        }
+        .back-link:hover { color: #f97316; }
+
+        .page-header {
+            display: flex; justify-content: space-between; align-items: baseline;
+            margin-bottom: 24px; padding-left: 4px;
+            flex-wrap: wrap; gap: 12px;
+        }
+        .page-title {
+            font-size: 26px; font-weight: 700; color: #1e293b;
+        }
+        .page-header-right {
+            display: flex; align-items: center; gap: 12px;
+        }
+        .page-count {
+            font-size: 15px; color: #94a3b8;
+        }
+        .btn-new {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #f97316;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .btn-new:hover { background: #ea580c; }
+
+        /* ---------- Карточка сборки ---------- */
+        .build-item {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 20px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            text-decoration: none;
+            color: inherit;
+            border-left: 4px solid #cbd5e1;
+            transition: box-shadow 0.2s, border-color 0.2s, transform 0.1s;
+            align-items: center;
+        }
+        .build-item:hover {
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+            border-left-color: #f97316;
+            transform: translateY(-1px);
+        }
+        .build-item:active { transform: translateY(0); }
+
+        /* ---------- Миниатюра-превью сборки ---------- */
+        .build-thumb {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 700 / 224;
+            background: #fff;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+        .build-thumb img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            user-select: none;
+        }
+        .build-thumb .layer-case       { z-index: 1; }
+        .build-thumb .layer-primer     { z-index: 2; }
+        .build-thumb .layer-powder     { z-index: 3; }
+        .build-thumb .layer-wad        { z-index: 4; }
+        .build-thumb .layer-cup        { z-index: 5; }
+        .build-thumb .layer-projectile { z-index: 6; }
+
+        /* ---------- Информация о сборке ---------- */
+        .build-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .build-info-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .build-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            word-break: break-word;
+        }
+
+        .build-author {
+            font-size: 13px;
+            color: #64748b;
+            white-space: nowrap;
+        }
+        .build-author::before { content: "👤 "; }
+
+        .build-caliber {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #fff7ed;
+            border-left: 3px solid #f97316;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #9a3412;
+            align-self: flex-start;
+        }
+
+        .build-specs {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: #64748b;
+        }
+        .build-specs .spec {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+        .build-specs .spec strong {
+            color: #f97316;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .build-specs .spec.missing strong {
+            color: #94a3b8;
+            font-weight: 400;
+            font-style: italic;
+            font-size: 13px;
+        }
+
+        /* ---------- Пустой список ---------- */
+        .builds-empty {
+            padding: 50px 20px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 15px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            background: #fff;
+        }
+        .builds-empty a {
+            color: #f97316;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .builds-empty a:hover { text-decoration: underline; }
+
+        /* ---------- Адаптив ---------- */
+        @media (max-width: 720px) {
+            .header-inner { flex-direction: column; align-items: flex-start; }
+            .site-title { font-size: 16px; white-space: normal; }
+            nav { width: 100%; justify-content: space-between; }
+            .tab { padding: 8px 12px; font-size: 14px; }
+            .page-title { font-size: 22px; }
+            .build-item {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 14px 16px;
+            }
+            .build-thumb { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="/hub" class="site-title">
+                Redstart <span>Ammo</span> Constructor — интерактивный онлайн-конструктор ружейных патронов
+            </a>
+            <nav>
+                <a href="/profile/TEST_USER"            class="tab">Профиль</a>
+                <a href="/constructor/pool"             class="tab">Сборки</a>
+                <a href="/thread"                       class="tab">Треды</a>
+                <a href="/constructor/redactor/new_build" class="tab">Конструктор</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <a href="/hub" class="back-link">← На главную</a>
+
+        <div class="page-header">
+            <h1 class="page-title">Сборки</h1>
+            <div class="page-header-right">
+                <span class="page-count">{{ builds|length }} шт.</span>
+                <a href="/constructor/redactor/new_build" class="btn-new">+ Новая сборка</a>
+            </div>
+        </div>
+
+        {% for b in builds %}
+            <a href="/constructor/view/{{ b.build_id }}" class="build-item">
+
+                <!-- Миниатюра: слои собираются в патрон -->
+                <div class="build-thumb">
+                    {% if b.build_case_type %}
+                        <img src="/constructor/images/case/{{ b.build_case_type|urlencode }}"
+                             alt="Гильза" class="layer-case">
+                    {% endif %}
+
+                    <img src="/constructor/images/primer/primer"
+                         alt="Капсюль" class="layer-primer">
+
+                    <img src="/constructor/images/powder/powder"
+                         alt="Порох" class="layer-powder">
+
+                    {% if b.build_wad_or_wadcup_type %}
+                        <img src="/constructor/images/wad_n_cup/{{ b.build_wad_or_wadcup_type|urlencode }}"
+                             alt="Пыж" class="layer-wad">
+                    {% endif %}
+
+                    {% if b.build_cup_type %}
+                        <img src="/constructor/images/wad_n_cup/{{ b.build_cup_type|urlencode }}"
+                             alt="Контейнер" class="layer-cup">
+                    {% endif %}
+
+                    {% if b.build_proj_type %}
+                        <img src="/constructor/images/projectile/{{ b.build_proj_type|urlencode }}"
+                             alt="Снаряд" class="layer-projectile">
+                    {% endif %}
+                </div>
+
+                <!-- Информация -->
+                <div class="build-info">
+                    <div class="build-info-header">
+                        <div class="build-name">{{ b.build_name }}</div>
+                        <div class="build-author">{{ b.build_author_nickname }}</div>
+                    </div>
+
+                    <div class="build-caliber">Калибр: {{ b.build_caliber }}</div>
+
+                    <div class="build-specs">
+                        <div class="spec {% if b.build_weight is none %}missing{% endif %}">
+                            Масса:
+                            {% if b.build_weight is not none %}
+                                <strong>{{ b.build_weight }} г</strong>
+                            {% else %}
+                                <strong>не указана</strong>
+                            {% endif %}
+                        </div>
+                        <div class="spec {% if b.build_cost is none %}missing{% endif %}">
+                            Цена:
+                            {% if b.build_cost is not none %}
+                                <strong>{{ b.build_cost }} ₽</strong>
+                            {% else %}
+                                <strong>не указана</strong>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+            </a>
+        {% else %}
+            <div class="builds-empty">
+                Сборок пока нет — <a href="/constructor/redactor/new_build">создайте первую</a>.
+            </div>
+        {% endfor %}
+    </main>
+</body>
+</html>
